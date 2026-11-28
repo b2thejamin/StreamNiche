@@ -357,22 +357,24 @@ body {
     border: none;
     border-radius: 3px;
     padding: var(--spacing-xs) var(--spacing-sm) 6px;
-    margin: 0 -4px;
 }
 
 .trend-label {
-    font-size: 13px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: var(--spacing-sm);
 }
 
 .trend-chart {
     width: 100%;
-    height: 324px;
+    height: 264px;
     filter: drop-shadow(0 0 18px rgba(124, 34, 253, 0.12));
 }
 
 .trend-empty {
     width: 100%;
-    height: 324px;
+    height: 264px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -646,7 +648,6 @@ body {
 
     .trend {
         padding: var(--spacing-xs) var(--spacing-sm) 6px;
-        margin: 0 -4px;
     }
 
     .trend-label {
@@ -654,11 +655,11 @@ body {
     }
 
     .trend-chart {
-        height: 324px;
+        height: 264px;
     }
 
     .trend-empty {
-        height: 324px;
+        height: 264px;
     }
 
     .promo {
