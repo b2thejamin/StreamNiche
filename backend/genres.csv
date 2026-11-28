@@ -1,54 +1,4 @@
-name,genres
-Assassin's Creed 2,Action Adventure
-Assassin's Creed Liberation HD,Action Adventure
-Assassin's Creed Syndicate,Action Adventure
-Assassin's Creed Unity,Action Adventure
-Batman: Arkham Asylum,Action Adventure
-Batman: Arkham City,Action Adventure
-BlazBlue Entropy Effect,Action Adventure
-Colt Canyon,Action Adventure
-Cult of the Lamb,Action Adventure
-Dead Cells,Action Adventure
-Devil Slayer - Raksasi,Action Adventure
-Dungeon Souls,Action Adventure
-God of War Ragnarök,Action Adventure
-Grand Theft Auto Online,Action Adventure
-Grand Theft Auto V,Action Adventure
-Hades,Action Adventure
-Hellblade: Senua's Sacrifice,Action Adventure
-Heroes of Hammerwatch II,Action Adventure
-Indiana Jones and the Great Circle,Action Adventure
-Legacy of Kain Soul Reaver 1&2 Remastered,Action Adventure
-Legacy of Kain: Soul Reaver,Action Adventure
-LEGO Batman 3: Beyond Gotham,Action Adventure
-LEGO City Undercover,Action Adventure
-LEGO Indiana Jones,Action Adventure
-Lost Judgment,Action Adventure
-Mark of the Ninja,Action Adventure
-Marvel's Spider-Man 2,Action Adventure
-Monaco: What's Yours Is Mine,Action Adventure
-Nomad Survival,Action Adventure
-Nova Drift,Action Adventure
-Oddworld: Stranger's Wrath HD,Action Adventure
-Prince of Persia: The Two Thrones,Action Adventure
-Rabbit and Steel,Action Adventure
-Risk of Rain (2013),Action Adventure
-Risk of Rain 2,Action Adventure
-Risk of Rain Returns,Action Adventure
-Rogue Legacy,Action Adventure
-Rogue Legacy 2,Action Adventure
-Rotwood,Action Adventure
-Saints Row,Action Adventure
-Sea of Thieves,Action Adventure
-SYNTHETIK: Arena,Action Adventure
-Teleglitch: Die More Edition,Action Adventure
-The Legend of Zelda: Tears of the Kingdom,Action Adventure
-The Saboteur,Action Adventure
-Tom Clancy's Splinter Cell Conviction,Action Adventure
-Tom Clancy's Splinter Cell Double Agent,Action Adventure
-Tomb Raider: Anniversary,Action Adventure
-Vampire Survivors,Action Adventure
-Yet Another Zombie Survivors,Action Adventure
+game,genre
 A Plague Tale: Innocence,Adventure
 Amorous,Adventure
 Beyond: Two Souls,Adventure
@@ -176,6 +126,7 @@ Observer: System Redux,Horror
 Only If,Horror
 Penumbra Overture,Horror
 Phasmophobia,Horror
+R.E.P.O.,Horror
 REPO,Horror
 Resident Evil 4,Horror
 Resident Evil 5,Horror
@@ -190,6 +141,7 @@ The Outlast Trials,Horror
 Uriel's Chasm,Horror
 Welcome To Lakewood,Horror
 Aberoth,MMORPG
+AION 2,MMORPG
 Albion Online,MMORPG
 Black Desert,MMORPG
 Champions Online,MMORPG
@@ -219,71 +171,211 @@ The SKIES - BETA,MMORPG
 Throne and Liberty,MMORPG
 Wizard101,MMORPG
 World of Warcraft,MMORPG
-Among Us,Party
-AudioSurf,Party
-Audiosurf 2,Party
-Beat Saber,Party
-Capcom Arcade Stadium,Party
-Catch a Falling Star,Party
-Deep Rock Galactic,Party
-Dream Pinball 3D,Party
-Fall Guys,Party
-Freebie,Party
-Gang Beasts,Party
-Golf With Your Friends,Party
-Hide vs. Seek,Party
-Human: Fall Flat,Party
-It Takes Two,Party
-Melody's Escape,Party
-Oh...Sir!! The Insult Simulator,Party
-osu!,Party
-Overcooked,Party
-PAC-MAN CHAMPIONSHIP EDITION 2,Party
-Pummel Party,Party
-Quaver,Party
-Seek Girl,Party
-SpeedRunners,Party
-Star Fields,Party
-Streamline,Party
-The Ship: Murder Party,Party
-Traitors in Salem,Party
-Trombone Champ,Party
-Unrailed!,Party
-Viking Trickshot,Party
-Witch It,Party
-404Sight,Platformer
-Axiom Verge,Platformer
-Batman: Arkham Origins Blackgate,Platformer
-Bloodstained: Ritual of the Night,Platformer
-Bomb Rush Cyberfunk,Platformer
-Clustertruck,Platformer
-Cuphead,Platformer
-Deep Space Dash,Platformer
-DuckTales: Remastered,Platformer
-Elemgate,Platformer
-Geometry Dash,Platformer
-GRIS,Platformer
-Journey To The Center Of The Earth,Platformer
-Jump King,Platformer
-Katana ZERO,Platformer
-Mercenary Kings: Reloaded Edition,Platformer
-Monster Sanctuary,Platformer
-Mouse (Sneaking),Platformer
-Pseudoregalia,Platformer
-Rayman Origins,Platformer
-Record of Lodoss War-Deedlit in Wonder Labyrinth,Platformer
-Refunct,Platformer
-Reset 1-1,Platformer
-SANABI,Platformer
-Sonic CD,Platformer
-StarBreak,Platformer
-SteamWorld Dig,Platformer
-Suicide Guy,Platformer
-Super Mario Bros. Wonder,Platformer
-The Desolate Hope,Platformer
-The Dreamlord,Platformer
-Turbo Pug DX,Platformer
-"Please, Don't Touch Anything",Puzzle
+404Sight,Other
+AdVenture Capitalist,Other
+Against the Storm,Other
+Airport CEO,Other
+Among Us,Other
+Animal Crossing: New Horizons,Other
+Anno 2205,Other
+Anno Online,Other
+Assassin's Creed 2,Other
+Assassin's Creed Liberation HD,Other
+Assassin's Creed Syndicate,Other
+Assassin's Creed Unity,Other
+Atom Fishing II,Other
+AudioSurf,Other
+Audiosurf 2,Other
+Axiom Verge,Other
+Ballads of Hongye: REBORN,Other
+Batman: Arkham Asylum,Other
+Batman: Arkham City,Other
+Batman: Arkham Origins Blackgate,Other
+Beat Saber,Other
+Beholder 3,Other
+BlazBlue Entropy Effect,Other
+Bloodstained: Ritual of the Night,Other
+Bomb Rush Cyberfunk,Other
+Capcom Arcade Stadium,Other
+Car Mechanic Simulator 2018,Other
+Catch a Falling Star,Other
+Chorus,Other
+Cliff Empire,Other
+Clustertruck,Other
+Colt Canyon,Other
+"Cook, Serve, Delicious!",Other
+Crime Scene Cleaner,Other
+Crossroads Inn Anniversary Edition,Other
+Cult of the Lamb,Other
+Cuphead,Other
+Cyber Manhunt,Other
+Dead Cells,Other
+Deep Rock Galactic,Other
+Deep Space Dash,Other
+Definitely Not Fried Chicken,Other
+Devil Slayer - Raksasi,Other
+Dream Pinball 3D,Other
+Drive Megapolis,Other
+Drug Dealer Simulator,Other
+DuckTales: Remastered,Other
+Dude Simulator 2,Other
+Dungeon Souls,Other
+Elemgate,Other
+Fall Guys,Other
+Fast Food Simulator,Other
+Fields of Mistria,Other
+Flotsam,Other
+Freddy Fazbear's Pizzeria Simulator,Other
+Freebie,Other
+Galaxy on Fire 2 Full HD,Other
+Game Corp DX,Other
+Gang Beasts,Other
+Geometry Dash,Other
+God of War Ragnarök,Other
+Gold Mining Simulator,Other
+Golf With Your Friends,Other
+Grand Theft Auto Online,Other
+Grand Theft Auto V,Other
+Grand Theft Auto VI,Other
+GRIS,Other
+Hacknet,Other
+Hades,Other
+Hammerting,Other
+Hellblade: Senua's Sacrifice,Other
+Heroes of Hammerwatch II,Other
+Hide vs. Seek,Other
+House Flipper,Other
+Human: Fall Flat,Other
+Hydroneer,Other
+Ice Lakes,Other
+Idling to Rule the Gods,Other
+Idol Manager,Other
+IL-2 Sturmovik: Battle of Stalingrad,Other
+Indiana Jones and the Great Circle,Other
+inZOI,Other
+It Takes Two,Other
+Journey To The Center Of The Earth,Other
+Jump King,Other
+Katana ZERO,Other
+Legacy of Kain Soul Reaver 1&2 Remastered,Other
+Legacy of Kain: Soul Reaver,Other
+LEGO Batman 3: Beyond Gotham,Other
+LEGO City Undercover,Other
+LEGO Indiana Jones,Other
+LEGO Worlds,Other
+Lost Judgment,Other
+Mad Games Tycoon,Other
+Mark of the Ninja,Other
+Marvel's Spider-Man 2,Other
+Medieval Engineers,Other
+Melody's Escape,Other
+Mercenary Kings: Reloaded Edition,Other
+Minecraft,Other
+Monaco: What's Yours Is Mine,Other
+MONMUSU,Other
+Monster Sanctuary,Other
+Moonbase Alpha,Other
+Mouse (Sneaking),Other
+MudRunner,Other
+My Summer Car,Other
+My Time at Sandrock,Other
+Nomad Survival,Other
+Nova Drift,Other
+Oddworld: Stranger's Wrath HD,Other
+Oh...Sir!! The Insult Simulator,Other
+osu!,Other
+Overcooked,Other
+PAC-MAN CHAMPIONSHIP EDITION 2,Other
+Planet Coaster,Other
+PowerWash Simulator,Other
+Prince of Persia: The Two Thrones,Other
+Production Line,Other
+Project Wingman,Other
+Pseudoregalia,Other
+Pummel Party,Other
+Quaver,Other
+Rabbit and Steel,Other
+Railroads Online,Other
+Ranch Simulator,Other
+Rayman Origins,Other
+Realm Grinder,Other
+Record of Lodoss War-Deedlit in Wonder Labyrinth,Other
+Red Dead Redemption 2,Other
+Refunct,Other
+Reset 1-1,Other
+RimWorld,Other
+Risk of Rain (2013),Other
+Risk of Rain 2,Other
+Risk of Rain Returns,Other
+Roblox,Other
+Rogue Legacy,Other
+Rogue Legacy 2,Other
+Rotwood,Other
+Rusty's Retirement,Other
+Saints Row,Other
+SANABI,Other
+Schedule I,Other
+Sea of Thieves,Other
+Seek Girl,Other
+shapez 2,Other
+Ship Simulator Extremes,Other
+Shop Titans,Other
+Shoppe Keep 2,Other
+Sonic CD,Other
+Sparkle 3 Genesis,Other
+SpeedRunners,Other
+Spellcaster University,Other
+Star Conflict,Other
+Star Fields,Other
+STAR WARS X-Wing Special Edition,Other
+StarBreak,Other
+Stardew Valley,Other
+Starpoint Gemini Warlords,Other
+SteamWorld Dig,Other
+Stonehearth,Other
+Streamline,Other
+Suicide Guy,Other
+Super Mario Bros. Wonder,Other
+Supermarket Simulator,Other
+SYNTHETIK: Arena,Other
+Tank Mechanic Simulator,Other
+Teamfight Manager,Other
+Teleglitch: Die More Edition,Other
+Terraria,Other
+The Bus,Other
+The Coin Game,Other
+The Desolate Hope,Other
+The Dreamlord,Other
+The Escapists 2,Other
+The Legend of Zelda: Tears of the Kingdom,Other
+The Pasture,Other
+The Saboteur,Other
+The Ship: Murder Party,Other
+The Sims 4,Other
+The Wandering Village,Other
+Tom Clancy's Splinter Cell Conviction,Other
+Tom Clancy's Splinter Cell Double Agent,Other
+Tomb Raider: Anniversary,Other
+Train Simulator Classic,Other
+Train Station Renovation,Other
+Traitors in Salem,Other
+Transport Fever,Other
+Trombone Champ,Other
+Tropico Reloaded,Other
+Turbo Pug DX,Other
+Uncrashed,Other
+Underworld Idle,Other
+Unrailed!,Other
+Urban Empire,Other
+Vampire Survivors,Other
+Viking Trickshot,Other
+Viscera Cleanup Detail: Shadow Warrior,Other
+Weed Shop 3,Other
+Witch It,Other
+Yet Another Zombie Survivors,Other
+Zombidle: REMONSTERED,Other
+小白兔电商,Other
+懒人修仙传,Other
 Assemble with Care,Puzzle
 Baba Is You,Puzzle
 Catherine Classic,Puzzle
@@ -308,6 +400,7 @@ Opus Magnum,Puzzle
 Pid,Puzzle
 Pixel Puzzles 2: Anime,Puzzle
 Pixel Puzzles: Japan,Puzzle
+"Please, Don't Touch Anything",Puzzle
 Pleasure Puzzle:Portrait,Puzzle
 Portal,Puzzle
 Portal 2 Sixense Perceptual Pack,Puzzle
@@ -342,6 +435,7 @@ Caves of Qud,RPG
 Child of Light,RPG
 Clair Obscur: Expedition 33,RPG
 CRISIS CORE FINAL FANTASY VII REUNION,RPG
+Cyberpunk 2077,RPG
 Dark Deity,RPG
 Dark Souls III,RPG
 Darkest Dungeon,RPG
@@ -387,6 +481,7 @@ Jagged Alliance - Back in Action,RPG
 Jagged Alliance 2 - Wildfire,RPG
 KAKU: Ancient Seal,RPG
 King's Bounty: Crossworlds,RPG
+Kingdom Come: Deliverance 2,RPG
 Lies of P,RPG
 Like a Dragon: Infinite Wealth,RPG
 Lord of the Rings: War in the North,RPG
@@ -450,6 +545,8 @@ Barro F,Racing
 Burnout Paradise Remastered,Racing
 F1 2021,Racing
 F1 24,Racing
+Forza Horizon 5,Racing
+Forza Motorsport,Racing
 Horizon Chase Turbo,Racing
 iRacing,Racing
 Mario Kart 8 Deluxe,Racing
@@ -472,6 +569,7 @@ Alien Rage - Unlimited,Shooter
 Aliens vs. Predator,Shooter
 APB Reloaded,Shooter
 Apex Legends,Shooter
+ARC Raiders,Shooter
 Assault Android Cactus+,Shooter
 Asteroid Bounty Hunter,Shooter
 AXYOS,Shooter
@@ -500,6 +598,7 @@ Cyberhunt,Shooter
 Daikatana,Shooter
 Day of Defeat: Source,Shooter
 Deadfall Adventures,Shooter
+Deadlock,Shooter
 Destiny 2,Shooter
 DESYNC,Shooter
 Dinosaur Hunt,Shooter
@@ -585,102 +684,23 @@ War Thunder,Shooter
 Warhammer 40000: Darktide,Shooter
 Witchfire,Shooter
 World of Tanks,Shooter
-"Cook, Serve, Delicious!",Simulation
-AdVenture Capitalist,Simulation
-Against the Storm,Simulation
-Airport CEO,Simulation
-Animal Crossing: New Horizons,Simulation
-Anno 2205,Simulation
-Anno Online,Simulation
-Atom Fishing II,Simulation
-Ballads of Hongye: REBORN,Simulation
-Beholder 3,Simulation
-Car Mechanic Simulator 2018,Simulation
-Chorus,Simulation
-Cliff Empire,Simulation
-Crime Scene Cleaner,Simulation
-Crossroads Inn Anniversary Edition,Simulation
-Cyber Manhunt,Simulation
-Definitely Not Fried Chicken,Simulation
-Drive Megapolis,Simulation
-Drug Dealer Simulator,Simulation
-Dude Simulator 2,Simulation
-Fast Food Simulator,Simulation
-Fields of Mistria,Simulation
-Flotsam,Simulation
-Freddy Fazbear's Pizzeria Simulator,Simulation
-Galaxy on Fire 2 Full HD,Simulation
-Game Corp DX,Simulation
-Gold Mining Simulator,Simulation
-Hacknet,Simulation
-Hammerting,Simulation
-House Flipper,Simulation
-Hydroneer,Simulation
-Ice Lakes,Simulation
-Idling to Rule the Gods,Simulation
-Idol Manager,Simulation
-IL-2 Sturmovik: Battle of Stalingrad,Simulation
-inZOI,Simulation
-LEGO Worlds,Simulation
-Mad Games Tycoon,Simulation
-Medieval Engineers,Simulation
-Minecraft,Simulation
-MONMUSU,Simulation
-Moonbase Alpha,Simulation
-MudRunner,Simulation
-My Summer Car,Simulation
-My Time at Sandrock,Simulation
-Planet Coaster,Simulation
-PowerWash Simulator,Simulation
-Production Line,Simulation
-Project Wingman,Simulation
-Railroads Online,Simulation
-Ranch Simulator,Simulation
-Realm Grinder,Simulation
-RimWorld,Simulation
-Rusty's Retirement,Simulation
-Schedule I,Simulation
-shapez 2,Simulation
-Ship Simulator Extremes,Simulation
-Shop Titans,Simulation
-Shoppe Keep 2,Simulation
-Sparkle 3 Genesis,Simulation
-Spellcaster University,Simulation
-Star Conflict,Simulation
-STAR WARS X-Wing Special Edition,Simulation
-Stardew Valley,Simulation
-Starpoint Gemini Warlords,Simulation
-Stonehearth,Simulation
-Supermarket Simulator,Simulation
-Tank Mechanic Simulator,Simulation
-Teamfight Manager,Simulation
-Terraria,Simulation
-The Bus,Simulation
-The Coin Game,Simulation
-The Escapists 2,Simulation
-The Pasture,Simulation
-The Wandering Village,Simulation
-Train Simulator Classic,Simulation
-Train Station Renovation,Simulation
-Transport Fever,Simulation
-Tropico Reloaded,Simulation
-Uncrashed,Simulation
-Underworld Idle,Simulation
-Urban Empire,Simulation
-Viscera Cleanup Detail: Shadow Warrior,Simulation
-Weed Shop 3,Simulation
-Zombidle: REMONSTERED,Simulation
-小白兔电商,Simulation
-懒人修仙传,Simulation
 EA Sports FC 25,Sports
+EA Sports FC 26,Sports
+EA Sports FC 27,Sports
 EA SPORTS FIFA 21,Sports
 eFootball PES 2021,Sports
 IOSoccer,Sports
 Madden NFL 22,Sports
 Madden NFL 25,Sports
+Madden NFL 26,Sports
+Madden NFL 27,Sports
+MLB The Show 25,Sports
+MLB The Show 26,Sports
 NBA 2K18,Sports
 NBA 2K20,Sports
 NBA 2K25,Sports
+NBA 2K26,Sports
+NBA 2K27,Sports
 NHL 25,Sports
 Olympic Games Tokyo 2020,Sports
 Pro Soccer Online,Sports
