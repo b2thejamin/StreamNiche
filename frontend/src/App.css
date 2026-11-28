@@ -368,13 +368,13 @@ body {
 
 .trend-chart {
     width: 100%;
-    height: 264px;
+    height: 324px;
     filter: drop-shadow(0 0 18px rgba(124, 34, 253, 0.12));
 }
 
 .trend-empty {
     width: 100%;
-    height: 264px;
+    height: 324px;
     display: flex;
     align-items: center;
     justify-content: center;
