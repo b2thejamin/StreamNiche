@@ -104,6 +104,16 @@ body {
         border-color: #7C22FD;
     }
 
+.control-select {
+    background: #1e1e1e;
+    color: #ffffff;
+}
+
+    .control-select option {
+        background: #1e1e1e;
+        color: #ffffff;
+    }
+
 .sort-btn {
     border: 1px solid #444;
 }
