@@ -142,6 +142,7 @@ function App() {
                     className="control-select"
                     value={genre}
                     onChange={(e) => setGenre(e.target.value)}
+                    style={{ padding: "6px 10px", borderRadius: "3px", flexShrink: 0 }}
                 >
                     {genres.map((g) => (
                         <option key={g} value={g}>{g}</option>
@@ -152,6 +153,7 @@ function App() {
                     className="control-select"
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
+                    style={{ padding: "6px 10px", borderRadius: "3px", flexShrink: 0 }}
                 >
                     <option value="score">Score</option>
                     <option value="streamers">Streamers</option>
