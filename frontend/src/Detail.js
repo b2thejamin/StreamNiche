@@ -93,7 +93,7 @@ export default function Detail({ game, onBack }) {
                 ]}
                 layout={{
                     autosize: true,
-                    margin: { l: 48, r: 20, t: 24, b: 56 },
+                    margin: { l: 56, r: 20, t: 20, b: 64 },
                     paper_bgcolor: "rgba(0,0,0,0)",
                     plot_bgcolor: "rgba(0,0,0,0)",
                     font: { color: "#ffffff", size: 14 },
