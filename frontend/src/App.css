@@ -520,14 +520,15 @@ body {
     }
 
     .controls {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: var(--spacing-xs);
+        align-items: stretch;
     }
 
     .search.control-input,
     .control-select,
     .sort-btn {
-        height: 48px;
+        height: 42px;
         padding: 0 var(--spacing-sm);
         box-sizing: border-box;
         min-width: 0;
