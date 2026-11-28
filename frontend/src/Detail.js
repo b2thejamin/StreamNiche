@@ -93,7 +93,7 @@ export default function Detail({ game, onBack }) {
                 ]}
                 layout={{
                     autosize: true,
-                    margin: { l: 36, r: 12, t: 16, b: 44 },
+                    margin: { l: 48, r: 20, t: 24, b: 56 },
                     paper_bgcolor: "rgba(0,0,0,0)",
                     plot_bgcolor: "rgba(0,0,0,0)",
                     font: { color: "#ffffff", size: 14 },
@@ -111,7 +111,7 @@ export default function Detail({ game, onBack }) {
                         gridcolor: "rgba(255, 255, 255, 0.06)",
                         zerolinecolor: "rgba(255, 255, 255, 0.08)",
                         tickfont: { color: "#ccc", size: 13 },
-                        range: [0, 100],
+                        range: [0, 105],
                         fixedrange: true,
                         nticks: 6,
                     },

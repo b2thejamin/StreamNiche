@@ -522,7 +522,6 @@ body {
     .controls {
         flex-wrap: wrap;
         gap: var(--spacing-xs);
-        align-items: stretch;
     }
 
     .search.control-input,
