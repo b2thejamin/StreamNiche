@@ -106,7 +106,6 @@ export default function Detail({ game, onBack }) {
                         tickformat: "%b %-d",
                         type: "date",
                         fixedrange: true,
-                        showticklabels: false,
                     },
                     yaxis: {
                         gridcolor: "rgba(255, 255, 255, 0.06)",
