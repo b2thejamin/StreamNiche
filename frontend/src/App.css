@@ -452,6 +452,11 @@ body {
     color: #999;
 }
 
+.promo-try {
+    color: #999;
+    font-weight: inherit;
+}
+
 .detail-main {
     position: relative;
     z-index: 1;

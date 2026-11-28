@@ -166,7 +166,7 @@ function App() {
                     rel="noopener noreferrer"
                     className="promo"
                 >
-                    <span className="promo-title">Try clipsistent.com</span>
+                    <span className="promo-title"><span className="promo-try">Try</span> clipsistent.com</span>
                     <span className="promo-sub">Daily clips, posted automatically.</span>
                 </a>
             </div>
