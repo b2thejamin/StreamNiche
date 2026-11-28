@@ -107,6 +107,10 @@ body {
 .control-select {
     background: #1e1e1e;
     color: #ffffff;
+    color-scheme: dark;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
 }
 
     .control-select option {
