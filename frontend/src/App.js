@@ -126,8 +126,12 @@ function App() {
             </div>
 
             <p className="tagline">
-                StreamNiche scores games by viewership vs. competition. Higher scores mean better opportunities for new streamers. <span className="refresh-indicator">{getUpdatedLabel()}</span>
+                StreamNiche scores games by viewership vs. competition. Higher scores mean better opportunities for new streamers.
             </p>
+            <div className="status-row">
+                <span className="live-dot" aria-hidden="true" />
+                <span className="refresh-indicator">{getUpdatedLabel()}</span>
+            </div>
 
             <div className="controls">
                 <input
@@ -186,12 +190,14 @@ function App() {
                             )}
                             <div className="name">{g.name}</div>
                         </div>
-                        <div className="score" style={{ color: scoreColor(g.score) }}>
-                            {g.score}
+                        <div className={`score-pill${g.score >= 95 ? " score-pill-top" : ""}`}>
+                            <span className="score" style={{ color: scoreColor(g.score) }}>
+                                {g.score}
+                            </span>
                         </div>
                         <div className="meta">
-                            <span>{g.total_viewers?.toLocaleString() || "—"} viewers</span>
-                            <span>{g.streamer_count?.toLocaleString() || "—"} streamers</span>
+                            <span className="meta-num">{g.total_viewers?.toLocaleString() || "—"}<span className="meta-unit"> viewers</span></span>
+                            <span className="meta-num">{g.streamer_count?.toLocaleString() || "—"}<span className="meta-unit"> streamers</span></span>
                         </div>
                     </div>
                 ))}
