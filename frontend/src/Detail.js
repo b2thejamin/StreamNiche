@@ -39,7 +39,7 @@ const buildSevenDayTrend = (history) => {
     const sorted = [...history].sort(
         (a, b) => parseDateUTC(a.date) - parseDateUTC(b.date)
     );
-    const byDate = new Map(sorted.map((d) => [d.date, d.score]));
+    const byDate = new Map(sorted.map((d => [d.date, d.score])));
     const oldestScore = sorted[0].score;
     const lastDate = parseDateUTC(sorted[sorted.length - 1].date);
 
@@ -159,17 +159,6 @@ export default function Detail({ game, onBack }) {
                 size: 8,
                 line: { color: "rgba(255, 255, 255, 0.5)", width: 1 },
             },
-            hoverinfo: "skip",
-            showlegend: false,
-        };
-
-        // Outer glow ring for the current/peak score.
-        const peakGlowTrace = {
-            x: [dates[dates.length - 1]],
-            y: [scores[scores.length - 1]],
-            type: "scatter",
-            mode: "markers",
-            marker: { color: "rgba(210, 145, 255, 0.35)", size: 34, line: { width: 0 } },
             hoverinfo: "skip",
             showlegend: false,
         };
