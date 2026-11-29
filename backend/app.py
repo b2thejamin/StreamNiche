@@ -9,7 +9,7 @@ from statistics import median
 import json
 import pandas as pd
 import math
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 CACHE_PATH = "cache/games.json"
@@ -22,6 +22,7 @@ print("CACHE_PATH exists:", os.path.exists(CACHE_PATH), flush=True)
 load_dotenv()
 CLIENT_ID = os.getenv("TWITCH_CLIENT_ID")
 CLIENT_SECRET = os.getenv("TWITCH_CLIENT_SECRET")
+REFRESH_SECRET = os.getenv("REFRESH_SECRET")
 
 # Streamer counts below this floor get their score scaled down proportionally.
 # So a game with a single lucky high-viewer stream doesn't look like a great niche.
@@ -197,6 +198,10 @@ CORS(app)
 def health():
     return jsonify({"status": "ok"}), 200
 
+# Tracks whether a manual refresh is currently running, to avoid overlapping runs
+_manual_refresh_lock = threading.Lock()
+_manual_refresh_running = False
+
 @app.route("/api/games", methods=["GET"])
 def get_games():
     if not os.path.exists(CACHE_PATH):
@@ -206,6 +211,37 @@ def get_games():
         data = json.load(f)
 
     return jsonify(data)
+
+def _run_manual_refresh():
+    global _manual_refresh_running
+    print("Manual cache refresh started...", flush=True)
+    try:
+        refresh_cache(max_games=500, max_streams_per_game=10000)
+        print("Manual cache refresh complete", flush=True)
+    except Exception as e:
+        print(f"Manual cache refresh failed: {e}", flush=True)
+    finally:
+        with _manual_refresh_lock:
+            _manual_refresh_running = False
+
+@app.route("/api/refresh", methods=["POST"])
+def manual_refresh():
+    global _manual_refresh_running
+
+    if not REFRESH_SECRET:
+        return jsonify({"error": "Refresh endpoint not configured"}), 503
+
+    provided_secret = request.headers.get("X-Refresh-Secret") or request.args.get("secret")
+    if provided_secret != REFRESH_SECRET:
+        return jsonify({"error": "Unauthorized"}), 401
+
+    with _manual_refresh_lock:
+        if _manual_refresh_running:
+            return jsonify({"message": "Refresh already in progress"}), 409
+        _manual_refresh_running = True
+
+    threading.Thread(target=_run_manual_refresh, daemon=True).start()
+    return jsonify({"message": "Refresh started"}), 202
 
 def refresh_cache(max_games=500, max_streams_per_game=10000):
     token = get_app_token()
