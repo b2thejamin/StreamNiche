@@ -6,6 +6,23 @@ const Plot = createPlotlyComponent(Plotly);
 const parseDateUTC = (str) => new Date(`${str}T00:00:00Z`);
 const formatDateUTC = (date) => date.toISOString().slice(0, 10);
 
+const BASE_PURPLE = "#8B3BFF";
+const ACCENT_PURPLE = "#D291FF";
+
+const hexToRgb = (hex) => {
+    const n = parseInt(hex.replace("#", ""), 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+};
+
+const lerpColor = (c1, c2, t) => {
+    const p1 = hexToRgb(c1);
+    const p2 = hexToRgb(c2);
+    const r = Math.round(p1.r + (p2.r - p1.r) * t);
+    const g = Math.round(p1.g + (p2.g - p1.g) * t);
+    const b = Math.round(p1.b + (p2.b - p1.b) * t);
+    return `rgb(${r}, ${g}, ${b})`;
+};
+
 const slugifyGameName = (name) => {
     if (!name) return "";
     return name
@@ -76,44 +93,134 @@ export default function Detail({ game, onBack }) {
             return <div className="trend-empty">No trend data yet</div>;
         }
 
+        const dates = trendData.map((d) => d.date);
+        const scores = trendData.map((d) => d.score);
+        const minScore = Math.min(...scores);
+        const maxScore = Math.max(...scores);
+        const range = maxScore - minScore || 1;
+
+        // Area fill beneath the line, brightest just under the line and
+        // fading to fully transparent toward the bottom of the chart.
+        const areaTrace = {
+            x: dates,
+            y: scores,
+            type: "scatter",
+            mode: "none",
+            fill: "tozeroy",
+            fillcolor: "rgba(139, 59, 255, 0.16)",
+            fillgradient: {
+                type: "vertical",
+                colorscale: [
+                    [0, "rgba(180, 110, 255, 0.32)"],
+                    [1, "rgba(139, 59, 255, 0)"],
+                ],
+            },
+            hoverinfo: "skip",
+            showlegend: false,
+        };
+
+        // Line is drawn as individual segments so its color can shift
+        // from a rich base purple toward a brighter accent near the peak.
+        const segmentTraces = [];
+        for (let i = 0; i < trendData.length - 1; i++) {
+            const avg = (scores[i] + scores[i + 1]) / 2;
+            const t = (avg - minScore) / range;
+            const color = lerpColor(BASE_PURPLE, ACCENT_PURPLE, t);
+            segmentTraces.push({
+                x: [dates[i], dates[i + 1]],
+                y: [scores[i], scores[i + 1]],
+                type: "scatter",
+                mode: "lines",
+                line: { color, width: 3, shape: "spline", smoothing: 0.6 },
+                hoverinfo: "skip",
+                showlegend: false,
+            });
+        }
+
+        // Soft glow behind every data point.
+        const glowTrace = {
+            x: dates,
+            y: scores,
+            type: "scatter",
+            mode: "markers",
+            marker: { color: "rgba(139, 59, 255, 0.22)", size: 18, line: { width: 0 } },
+            hoverinfo: "skip",
+            showlegend: false,
+        };
+
+        // Standard markers for every point except the final/peak one.
+        const markerTrace = {
+            x: dates.slice(0, -1),
+            y: scores.slice(0, -1),
+            type: "scatter",
+            mode: "markers",
+            marker: {
+                color: BASE_PURPLE,
+                size: 8,
+                line: { color: "rgba(255, 255, 255, 0.5)", width: 1 },
+            },
+            hoverinfo: "skip",
+            showlegend: false,
+        };
+
+        // Outer glow ring for the current/peak score.
+        const peakGlowTrace = {
+            x: [dates[dates.length - 1]],
+            y: [scores[scores.length - 1]],
+            type: "scatter",
+            mode: "markers",
+            marker: { color: "rgba(210, 145, 255, 0.35)", size: 34, line: { width: 0 } },
+            hoverinfo: "skip",
+            showlegend: false,
+        };
+
+        // The peak marker itself: larger, brighter, with a crisp ring.
+        const peakTrace = {
+            x: [dates[dates.length - 1]],
+            y: [scores[scores.length - 1]],
+            type: "scatter",
+            mode: "markers",
+            marker: {
+                color: ACCENT_PURPLE,
+                size: 12,
+                line: { color: "rgba(255, 255, 255, 0.85)", width: 2 },
+            },
+            hoverinfo: "skip",
+            showlegend: false,
+        };
+
         return (
             <Plot
-                data={[
-                    {
-                        x: trendData.map((d) => d.date),
-                        y: trendData.map((d) => d.score),
-                        type: "scatter",
-                        mode: "lines+markers",
-                        line: { color: "#7C22FD", width: 2.5, shape: "spline", smoothing: 0.8 },
-                        marker: { color: "#7C22FD", size: 4, line: { color: "#000000", width: 1 } },
-                        fill: "tozeroy",
-                        fillcolor: "rgba(124, 34, 253, 0.12)",
-                        hoverinfo: "skip",
-                    },
-                ]}
+                data={[areaTrace, ...segmentTraces, glowTrace, markerTrace, peakGlowTrace, peakTrace]}
                 layout={{
                     autosize: true,
-                    margin: { l: 56, r: 20, t: 20, b: 64 },
+                    margin: { l: 48, r: 20, t: 20, b: 52 },
                     paper_bgcolor: "rgba(0,0,0,0)",
                     plot_bgcolor: "rgba(0,0,0,0)",
-                    font: { color: "#ffffff", size: 14 },
+                    font: { color: "#ffffff", size: 13 },
                     dragmode: false,
                     hovermode: false,
+                    showlegend: false,
                     xaxis: {
-                        gridcolor: "rgba(255, 255, 255, 0.06)",
-                        zerolinecolor: "rgba(255, 255, 255, 0.08)",
-                        tickfont: { color: "#ccc", size: 13 },
+                        showgrid: false,
+                        zeroline: false,
+                        showline: false,
+                        tickfont: { color: "#888", size: 11 },
                         tickformat: "%b %-d",
                         type: "date",
                         fixedrange: true,
                     },
                     yaxis: {
-                        gridcolor: "rgba(255, 255, 255, 0.06)",
-                        zerolinecolor: "rgba(255, 255, 255, 0.08)",
-                        tickfont: { color: "#ccc", size: 13 },
+                        showgrid: true,
+                        gridcolor: "rgba(255, 255, 255, 0.08)",
+                        griddash: "dash",
+                        gridwidth: 1,
+                        zeroline: false,
+                        showline: false,
+                        tickfont: { color: "#888", size: 11 },
                         range: [0, 105],
+                        dtick: 20,
                         fixedrange: true,
-                        nticks: 6,
                     },
                 }}
                 config={{

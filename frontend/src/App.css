@@ -360,10 +360,8 @@ body {
 }
 
 .trend-label {
-    font-size: 16px;
-    font-weight: 600;
-    color: #ffffff;
-    margin-bottom: var(--spacing-sm);
+    font-size: 15px;
+    font-weight: 800;
 }
 
 .trend-chart {
