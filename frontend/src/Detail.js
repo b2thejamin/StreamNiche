@@ -251,10 +251,8 @@ export default function Detail({ game, onBack }) {
                     <div className="detail-box-art detail-box-art-placeholder" aria-hidden="true" />
                 )}
                 <div className="detail-main-info">
-                    <div className="detail-score-pill">
-                        <span className="detail-score" style={{ color: scoreColor(game.score) }}>
-                            {game.score}
-                        </span>
+                    <div className="detail-score" style={{ color: scoreColor(game.score) }}>
+                        {game.score}
                     </div>
                     <div className="detail-stats">
                         <div>
