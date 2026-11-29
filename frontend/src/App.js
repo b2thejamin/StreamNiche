@@ -190,10 +190,8 @@ function App() {
                             )}
                             <div className="name">{g.name}</div>
                         </div>
-                        <div className={`score-pill${g.score >= 95 ? " score-pill-top" : ""}`}>
-                            <span className="score" style={{ color: scoreColor(g.score) }}>
-                                {g.score}
-                            </span>
+                        <div className="score" style={{ color: scoreColor(g.score) }}>
+                            {g.score}
                         </div>
                         <div className="meta">
                             <span className="meta-num">{g.total_viewers?.toLocaleString() || "—"}<span className="meta-unit"> viewers</span></span>

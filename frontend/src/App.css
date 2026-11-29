@@ -254,20 +254,6 @@ body {
     min-width: 0;
 }
 
-.score-pill {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 230, 118, 0.12);
-    border-radius: 999px;
-    padding: 8px 4px;
-}
-
-.score-pill-top {
-    background: rgba(0, 230, 118, 0.18);
-    box-shadow: 0 0 16px rgba(0, 230, 118, 0.35);
-}
-
 .score {
     font-size: 26px;
     font-weight: 800;
