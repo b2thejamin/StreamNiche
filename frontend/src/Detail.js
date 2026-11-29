@@ -39,7 +39,7 @@ const buildSevenDayTrend = (history) => {
     const sorted = [...history].sort(
         (a, b) => parseDateUTC(a.date) - parseDateUTC(b.date)
     );
-    const byDate = new Map(sorted.map((d => [d.date, d.score])));
+    const byDate = new Map(sorted.map((d) => [d.date, d.score]));
     const oldestScore = sorted[0].score;
     const lastDate = parseDateUTC(sorted[sorted.length - 1].date);
 
@@ -251,8 +251,10 @@ export default function Detail({ game, onBack }) {
                     <div className="detail-box-art detail-box-art-placeholder" aria-hidden="true" />
                 )}
                 <div className="detail-main-info">
-                    <div className="detail-score" style={{ color: scoreColor(game.score) }}>
-                        {game.score}
+                    <div className="detail-score-pill">
+                        <span className="detail-score" style={{ color: scoreColor(game.score) }}>
+                            {game.score}
+                        </span>
                     </div>
                     <div className="detail-stats">
                         <div>
