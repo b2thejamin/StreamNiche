@@ -6,8 +6,8 @@ const Plot = createPlotlyComponent(Plotly);
 const parseDateUTC = (str) => new Date(`${str}T00:00:00Z`);
 const formatDateUTC = (date) => date.toISOString().slice(0, 10);
 
-const BASE_PURPLE = "#8B3BFF";
-const ACCENT_PURPLE = "#D291FF";
+const BASE_PURPLE = "#7C22FD";
+const ACCENT_PURPLE = "#B57CFF";
 
 const hexToRgb = (hex) => {
     const n = parseInt(hex.replace("#", ""), 16);
@@ -107,12 +107,12 @@ export default function Detail({ game, onBack }) {
             type: "scatter",
             mode: "none",
             fill: "tozeroy",
-            fillcolor: "rgba(139, 59, 255, 0.16)",
+            fillcolor: "rgba(124, 34, 253, 0.16)",
             fillgradient: {
                 type: "vertical",
                 colorscale: [
-                    [0, "rgba(180, 110, 255, 0.32)"],
-                    [1, "rgba(139, 59, 255, 0)"],
+                    [0, "rgba(160, 90, 255, 0.32)"],
+                    [1, "rgba(124, 34, 253, 0)"],
                 ],
             },
             hoverinfo: "skip",
@@ -143,7 +143,7 @@ export default function Detail({ game, onBack }) {
             y: scores,
             type: "scatter",
             mode: "markers",
-            marker: { color: "rgba(139, 59, 255, 0.22)", size: 18, line: { width: 0 } },
+            marker: { color: "rgba(124, 34, 253, 0.22)", size: 18, line: { width: 0 } },
             hoverinfo: "skip",
             showlegend: false,
         };
@@ -191,7 +191,7 @@ export default function Detail({ game, onBack }) {
 
         return (
             <Plot
-                data={[areaTrace, ...segmentTraces, glowTrace, markerTrace, peakGlowTrace, peakTrace]}
+                data={[areaTrace, ...segmentTraces, glowTrace, markerTrace, peakTrace]}
                 layout={{
                     autosize: true,
                     margin: { l: 48, r: 20, t: 20, b: 52 },
