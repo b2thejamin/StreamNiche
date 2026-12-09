@@ -216,7 +216,7 @@ def _run_manual_refresh():
     global _manual_refresh_running
     print("Manual cache refresh started...", flush=True)
     try:
-        refresh_cache(max_games=500, max_streams_per_game=10000)
+        refresh_cache(max_games=1000, max_streams_per_game=10000)
         print("Manual cache refresh complete", flush=True)
     except Exception as e:
         print(f"Manual cache refresh failed: {e}", flush=True)
@@ -243,7 +243,7 @@ def manual_refresh():
     threading.Thread(target=_run_manual_refresh, daemon=True).start()
     return jsonify({"message": "Refresh started"}), 202
 
-def refresh_cache(max_games=500, max_streams_per_game=10000):
+def refresh_cache(max_games=1000, max_streams_per_game=10000):
     token = get_app_token()
     games = get_top_games(token, max_games=max_games)
     scored = score_games(token, games, max_streams_per_game=max_streams_per_game)
@@ -304,7 +304,7 @@ def scheduled_refresh():
         time.sleep(sleep_seconds)
         try:
             print("Running scheduled cache refresh...", flush=True)
-            refresh_cache(max_games=500, max_streams_per_game=10000)
+            refresh_cache(max_games=1000, max_streams_per_game=10000)
             print("Cache refresh complete", flush=True)
         except Exception as e:
             print(f"Scheduled refresh failed: {e}", flush=True)
