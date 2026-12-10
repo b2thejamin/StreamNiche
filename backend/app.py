@@ -88,7 +88,7 @@ def get_top_games(token, max_games=200, page_size=100):
     pbar.close()
     return all_games[:max_games]
 
-def get_streams_for_game(token, game_id, max_streams=200, page_size=100):
+def get_streams_for_game(token, game_id, max_streams=200, page_size=100, max_retries=7):
     url = "https://api.twitch.tv/helix/streams"
     headers = {
         "Client-ID": CLIENT_ID,
@@ -96,8 +96,13 @@ def get_streams_for_game(token, game_id, max_streams=200, page_size=100):
     }
     all_streams = []
     after = None
+    first_page = True
 
     while len(all_streams) < max_streams:
+        if not first_page:
+            time.sleep(0.075)  # small delay between page requests to reduce 429s
+        first_page = False
+
         params = {
             "game_id": game_id,
             "first": min(page_size, max_streams - len(all_streams))
@@ -105,8 +110,31 @@ def get_streams_for_game(token, game_id, max_streams=200, page_size=100):
         if after:
             params["after"] = after
 
-        response = requests.get(url, headers=headers, params=params)
-        response.raise_for_status()
+        backoff = 1
+        for attempt in range(1, max_retries + 1):
+            response = requests.get(url, headers=headers, params=params)
+
+            if response.status_code == 429:
+                retry_after = response.headers.get("Retry-After")
+                wait_seconds = float(retry_after) if retry_after else backoff
+                print(
+                    f"Rate limited fetching streams for game {game_id} "
+                    f"(attempt {attempt}/{max_retries}), waiting {wait_seconds}s",
+                    flush=True
+                )
+                time.sleep(wait_seconds)
+                backoff *= 2
+                continue
+
+            response.raise_for_status()
+            if attempt > 1:
+                print(f"Succeeded fetching streams for game {game_id} after retry", flush=True)
+            break
+        else:
+            raise requests.HTTPError(
+                f"Exceeded max retries ({max_retries}) due to rate limiting for game {game_id}"
+            )
+
         data = response.json()
 
         batch = data.get("data", [])
