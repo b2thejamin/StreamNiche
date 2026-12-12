@@ -24,7 +24,7 @@ CLIENT_ID = os.getenv("TWITCH_CLIENT_ID")
 CLIENT_SECRET = os.getenv("TWITCH_CLIENT_SECRET")
 REFRESH_SECRET = os.getenv("REFRESH_SECRET")
 
-# Streamer counts below this floor get their score scaled down proportionally.
+# Streamer counts below this floor get their score scaling down proportionally.
 # So a game with a single lucky high-viewer stream doesn't look like a great niche.
 STREAMER_FLOOR = 12
 
@@ -56,7 +56,7 @@ def get_app_token():
     response.raise_for_status()
     return response.json()["access_token"]
 
-def get_top_games(token, max_games=200, page_size=100):
+def get_top_games(token, max_games=200, page_size=100, max_retries=7):
     url = "https://api.twitch.tv/helix/games/top"
     headers = {
         "Client-ID": CLIENT_ID,
@@ -71,8 +71,31 @@ def get_top_games(token, max_games=200, page_size=100):
         if after:
             params["after"] = after
 
-        response = requests.get(url, headers=headers, params=params)
-        response.raise_for_status()
+        backoff = 1
+        for attempt in range(1, max_retries + 1):
+            response = requests.get(url, headers=headers, params=params)
+
+            if response.status_code in (429, 503):
+                retry_after = response.headers.get("Retry-After")
+                wait_seconds = float(retry_after) if retry_after else backoff
+                print(
+                    f"{response.status_code} fetching top games "
+                    f"(attempt {attempt}/{max_retries}), waiting {wait_seconds}s",
+                    flush=True
+                )
+                time.sleep(wait_seconds)
+                backoff *= 2
+                continue
+
+            response.raise_for_status()
+            if attempt > 1:
+                print("Succeeded fetching top games after retry", flush=True)
+            break
+        else:
+            raise requests.HTTPError(
+                f"Exceeded max retries ({max_retries}) due to rate limiting/unavailability fetching top games"
+            )
+
         data = response.json()
 
         batch = data.get("data", [])
@@ -148,7 +171,7 @@ def get_streams_for_game(token, game_id, max_streams=200, page_size=100, max_ret
 
     return all_streams[:max_streams]
 
-def get_box_art_urls(token, game_names, batch_size=100):
+def get_box_art_urls(token, game_names, batch_size=100, max_retries=7):
     url = "https://api.twitch.tv/helix/games"
     headers = {
         "Client-ID": CLIENT_ID,
@@ -162,12 +185,45 @@ def get_box_art_urls(token, game_names, batch_size=100):
         batch = unique_names[i:i + batch_size]
         params = [("name", name) for name in batch]
 
-        try:
-            response = requests.get(url, headers=headers, params=params)
-            response.raise_for_status()
+        backoff = 1
+        data = None
+        for attempt in range(1, max_retries + 1):
+            try:
+                response = requests.get(url, headers=headers, params=params)
+            except requests.RequestException as e:
+                print(f"Box art lookup failed for batch starting at {i}: {e}")
+                break
+
+            if response.status_code in (429, 503):
+                retry_after = response.headers.get("Retry-After")
+                wait_seconds = float(retry_after) if retry_after else backoff
+                print(
+                    f"{response.status_code} fetching box art for batch starting at {i} "
+                    f"(attempt {attempt}/{max_retries}), waiting {wait_seconds}s",
+                    flush=True
+                )
+                time.sleep(wait_seconds)
+                backoff *= 2
+                continue
+
+            try:
+                response.raise_for_status()
+            except requests.RequestException as e:
+                print(f"Box art lookup failed for batch starting at {i}: {e}")
+                break
+
+            if attempt > 1:
+                print(f"Succeeded fetching box art for batch starting at {i} after retry", flush=True)
             data = response.json()
-        except requests.RequestException as e:
-            print(f"Box art lookup failed for batch starting at {i}: {e}")
+            break
+        else:
+            print(
+                f"Exceeded max retries ({max_retries}) due to rate limiting/unavailability "
+                f"fetching box art for batch starting at {i}",
+                flush=True
+            )
+
+        if data is None:
             continue
 
         for entry in data.get("data", []):
